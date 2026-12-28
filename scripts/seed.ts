@@ -157,15 +157,13 @@ async function seed() {
         .onConflictDoNothing()
         .returning();
       if (!added) return;
-      await tx
-        .insert(members)
-        .values(
-          (keys ?? Object.keys(ids)).map((key) => ({
-            channelId: id,
-            userId: ids[key],
-            read: lines.length - unread,
-          })),
-        );
+      await tx.insert(members).values(
+        (keys ?? Object.keys(ids)).map((key) => ({
+          channelId: id,
+          userId: ids[key],
+          read: lines.length - unread,
+        })),
+      );
       await tx.insert(entries).values(
         lines.map(([key, content, opts], i) => ({
           channelId: id,

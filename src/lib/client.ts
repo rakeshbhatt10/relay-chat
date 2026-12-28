@@ -5,7 +5,13 @@ import {
   useQueryClient,
   useMutation,
 } from "@tanstack/react-query";
-import { mergeEntries, type Entry, type Batch, type Change } from "./model";
+import {
+  mergeChanges,
+  mergeEntries,
+  type Entry,
+  type Batch,
+  type Change,
+} from "./model";
 
 export const useUI = create<{
   active: string;
@@ -81,15 +87,7 @@ export function useTimeline(owner: string, id: string, electric: boolean) {
         if (!batch.more) break;
       }
       const latest = client.getQueryData<Batch>(queryKey) ?? initial;
-      const first = latest.rows[0]?.sequence ?? 0;
-      return {
-        ...latest,
-        cursor,
-        rows: mergeEntries(
-          latest.rows,
-          changes.filter((row) => row.sequence >= first),
-        ),
-      };
+      return mergeChanges(latest, changes, cursor);
     },
     refetchInterval: electric ? 15000 : 2500,
   });

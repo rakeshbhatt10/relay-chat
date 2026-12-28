@@ -4,6 +4,8 @@ A working example of team chat over HTTP. Open the sample studio in two browser 
 
 ![The launch room in Relay, with an illustrated cover, reactions and a task list](docs/workspace.png)
 
+[View the mobile layout](docs/mobile.png)
+
 ## Run the sample
 
 Use Node.js 24 LTS, Docker with Compose v2, and pnpm 12.31.0. If pnpm is missing, install the [pinned release](https://pnpm.io/installation) with `npm install --global pnpm@12.31.0`.

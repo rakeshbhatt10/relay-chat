@@ -73,3 +73,21 @@ export function mergeEntries(previous: Entry[], incoming: Entry[]) {
   }
   return Array.from(byId.values()).sort((a, b) => a.sequence - b.sequence);
 }
+
+// In a new channel a POST acknowledgment can arrive before sequence 1.
+// Only a paginated window has a lower bound that can exclude older changes.
+export function mergeChanges(
+  history: Batch,
+  changes: Entry[],
+  cursor: number,
+): Batch {
+  const first = history.more ? (history.rows[0]?.sequence ?? 0) : 0;
+  return {
+    ...history,
+    cursor,
+    rows: mergeEntries(
+      history.rows,
+      changes.filter((row) => row.sequence >= first),
+    ),
+  };
+}
